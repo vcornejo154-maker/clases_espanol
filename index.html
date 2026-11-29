@@ -34,54 +34,217 @@
       font-family: 'Fraunces', serif;
     }
 
+    /* Párrafos justificados */
+    p.justified {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    /* Barra superior de progreso de lectura */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #c85a32, #e08a52, #284637);
+      z-index: 60;
+      transition: width 0.12s ease-out;
+    }
+
+    /* Movimiento continuo suave en el banner */
+    @keyframes kenBurnsSlow {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.07) translate3d(-1%, -0.8%, 0);
+      }
+      100% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+    }
+
+    .banner-ken-burns {
+      animation: kenBurnsSlow 18s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Flotación sutil de badges */
+    @keyframes floatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .float-badge {
+      animation: floatSoft 4.2s ease-in-out infinite;
+    }
+
+    /* Revelado suave al hacer scroll */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: translateY(22px) scale(0.99);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible {
       opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Tarjetas con efecto spotlight dinámico y elevación */
+    .fx-card {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    .fx-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        460px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(200, 90, 50, 0.14),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .fx-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(200, 90, 50, 0.38);
+      box-shadow: 0 22px 38px -16px rgba(29, 41, 35, 0.24);
+    }
+
+    .fx-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Efectos enriquecidos sobre imágenes */
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .img-frame img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .img-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.24) 50%,
+        transparent 80%
+      );
+      transform: translateX(-120%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+
+    .img-frame:hover img {
+      transform: scale(1.06);
+      filter: contrast(1.04) saturate(1.08);
+    }
+
+    .img-frame:hover::after {
+      transform: translateX(120%);
+    }
+
+    .img-caption-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: rgba(29, 41, 35, 0.8);
+      backdrop-filter: blur(6px);
+      color: #f6f1e7;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+
+    .img-frame:hover .img-caption-pill {
+      opacity: 1;
       transform: translateY(0);
     }
 
-    .hover-lift {
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    /* Botón con brillo de barrido */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
-    .hover-lift:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 34px -14px rgba(29, 41, 35, 0.22);
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
     }
 
-    .photo-zoom img {
-      transition: transform 0.5s ease;
+    .btn-shine:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 24px -10px rgba(29, 41, 35, 0.35);
     }
 
-    .photo-zoom:hover img {
-      transform: scale(1.05);
+    .btn-shine:hover::after {
+      left: 140%;
+    }
+
+    /* Transición suave al alternar idioma */
+    .lang-fade {
+      transition: opacity 0.22s ease;
+    }
+
+    .lang-switching .lang-fade {
+      opacity: 0.35;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-[#c85a32]/20 selection:text-[#1d2923]">
 
-  <!-- Barra superior -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#f6f1e7]/90 border-b border-[#1d2923]/10">
-    <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+  <!-- Barra de progreso superior -->
+  <div id="scrollProgress"></div>
+
+  <!-- Barra superior a todo lo ancho -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#f6f1e7]/92 border-b border-[#1d2923]/10">
+    <div class="w-full max-w-none px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
       <a href="#inicio" class="flex items-center gap-2.5 group">
-        <span class="w-8 h-8 rounded-lg bg-[#284637] text-[#f6f1e7] flex items-center justify-center text-sm font-bold shadow-sm group-hover:scale-105 transition">
+        <span class="w-8 h-8 rounded-lg bg-[#284637] text-[#f6f1e7] flex items-center justify-center text-sm font-bold shadow-sm group-hover:rotate-12 group-hover:scale-105 transition duration-300">
           ▲
         </span>
-        <span class="font-display font-bold text-base sm:text-lg tracking-tight" data-i18n="brand">
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight lang-fade" data-i18n="brand">
           Vanessa • Español &amp; Andes
         </span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#526058]">
-        <a href="#sobre-mi" class="hover:text-[#1d2923] transition" data-i18n="navAbout">Sobre mí</a>
-        <a href="#clases" class="hover:text-[#1d2923] transition" data-i18n="navClasses">Clases 100% Español</a>
-        <a href="#tours" class="hover:text-[#1d2923] transition" data-i18n="navTours">Tours en Ecuador</a>
-        <a href="#galeria" class="hover:text-[#1d2923] transition" data-i18n="navGallery">Galería</a>
+        <a href="#sobre-mi" class="hover:text-[#c85a32] transition lang-fade" data-i18n="navAbout">Sobre mí</a>
+        <a href="#clases" class="hover:text-[#c85a32] transition lang-fade" data-i18n="navClasses">Clases 100% Español</a>
+        <a href="#tours" class="hover:text-[#c85a32] transition lang-fade" data-i18n="navTours">Tours en Ecuador</a>
+        <a href="#galeria" class="hover:text-[#c85a32] transition lang-fade" data-i18n="navGallery">Galería</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -89,16 +252,16 @@
           id="langToggle"
           type="button"
           onclick="toggleLanguage()"
-          class="px-3 py-1.5 rounded-full border border-[#1d2923]/20 bg-white/80 hover:bg-white text-xs font-bold tracking-wide text-[#1d2923] transition cursor-pointer"
+          class="px-3.5 py-1.5 rounded-full border border-[#1d2923]/20 bg-white/85 hover:bg-white text-xs font-bold tracking-wide text-[#1d2923] transition cursor-pointer shadow-xs"
           aria-label="Cambiar idioma"
         >
           EN
         </button>
         <a
-          href="https://wa.me/593991572997?text=Hola%20Vanessa%2C%20quiero%20agendar%20mi%20primera%20clase%20de%20prueba%20gratis%20de%20espa%C3%B1ol."
+          href="https://wa.me/593990000000?text=Hola%20Vanessa%2C%20quiero%20agendar%20mi%20primera%20clase%20de%20prueba%20gratis%20de%20espa%C3%B1ol."
           target="_blank"
           rel="noopener noreferrer"
-          class="px-4 py-2 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+          class="px-4 py-2 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white text-xs sm:text-sm font-semibold shadow-sm btn-shine lang-fade"
           data-i18n="ctaTop"
         >
           Clase Gratis
@@ -107,24 +270,55 @@
     </div>
   </header>
 
-  <!-- Hero principal -->
-  <section id="inicio" class="w-full py-10 sm:py-16 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <!-- Foto principal de Vanessa -->
-      <div class="lg:col-span-5 reveal">
-        <div class="relative rounded-3xl overflow-hidden shadow-xl border border-[#1d2923]/10 bg-[#e6dfd2] aspect-[4/5]">
+  <!-- 1. BANNER PRINCIPAL PRIMERO A ANCHO COMPLETO CON EFECTOS -->
+  <section id="inicio" class="w-full max-w-none pt-4 sm:pt-6 pb-4 px-4 sm:px-6 lg:px-10">
+    <div class="w-full reveal visible">
+      <div
+        class="img-frame relative w-full rounded-3xl overflow-hidden shadow-2xl border border-[#1d2923]/15 h-64 sm:h-80 lg:h-[24rem] bg-[#1d2923]"
+        onclick="openLightbox('images/banner.jpg', 'Sierra de Ecuador — Paisaje andino')"
+      >
+        <img
+          src="images/banner.jpg"
+          alt="Paisaje de la Sierra andina de Ecuador"
+          class="w-full h-full object-cover banner-ken-burns"
+        />
+        <span class="img-caption-pill">🔍 Ampliar banner</span>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1d2923]/85 via-[#1d2923]/30 to-transparent flex items-end p-6 sm:p-8 lg:p-10 pointer-events-none">
+          <div class="w-full max-w-5xl text-white space-y-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-[11px] uppercase tracking-widest font-semibold text-[#f6f1e7] float-badge lang-fade" data-i18n="bannerKicker">
+              ✦ Sierra de Ecuador • Español Conversacional &amp; Experiencias Locales
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight lang-fade" data-i18n="bannerTitle">
+              Aprende el idioma vivo y descubre montañas, mercados y cultura andina
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PRESENTACIÓN PRINCIPAL DE VANESSA A ANCHO COMPLETO -->
+  <section id="sobre-mi" class="w-full max-w-none py-8 sm:py-12 px-4 sm:px-6 lg:px-10">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Foto principal de Vanessa con efectos -->
+      <div class="lg:col-span-4 xl:col-span-4 reveal visible">
+        <div
+          class="img-frame relative w-full rounded-3xl overflow-hidden shadow-xl border border-[#1d2923]/10 bg-[#e6dfd2] aspect-[4/5]"
+          onclick="openLightbox('images/vanessa.jpg', 'Vanessa • Profesora de español de Ecuador')"
+        >
           <img
             src="images/vanessa.jpg"
             alt="Vanessa, profesora de español de Ecuador"
-            class="w-full h-full object-cover object-center"
+            class="w-full h-full object-cover object-top"
           />
-          <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-2xl p-3.5 shadow-md border border-[#1d2923]/10 flex items-center gap-3">
+          <span class="img-caption-pill">🔍 Ver foto</span>
+          <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-lg border border-[#1d2923]/10 flex items-center gap-3 pointer-events-none">
             <div class="w-10 h-10 rounded-full bg-[#284637] text-white flex items-center justify-center font-bold text-xs shrink-0">
               EC
             </div>
             <div>
               <p class="font-bold text-sm text-[#1d2923]">Vanessa • Ecuador</p>
-              <p class="text-xs text-[#526058]" data-i18n="heroBadgeCard">
+              <p class="text-xs text-[#526058] lang-fade" data-i18n="heroBadgeCard">
                 Profesora de español y anfitriona en la Sierra andina
               </p>
             </div>
@@ -132,54 +326,54 @@
         </div>
       </div>
 
-      <!-- Texto principal -->
-      <div class="lg:col-span-7 space-y-6 reveal">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#284637]/10 text-[#284637] text-xs font-semibold" data-i18n="heroPill">
+      <!-- Texto principal expandido -->
+      <div class="lg:col-span-8 xl:col-span-8 space-y-6 reveal visible">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#284637]/10 text-[#284637] text-xs font-semibold lang-fade" data-i18n="heroPill">
           ✦ De Ecuador para el mundo • Clases 100% en Español (Nivel Intermedio)
         </span>
 
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-[#1d2923]" data-i18n="heroTitle">
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-[#1d2923] lang-fade" data-i18n="heroTitle">
           Hola, soy Vanessa. Te ayudo a hablar español con naturalidad, calidez y cero miedo.
         </h1>
 
-        <p class="text-base sm:text-lg text-[#526058] leading-relaxed max-w-2xl" data-i18n="heroDesc">
+        <p class="text-base sm:text-lg text-[#526058] leading-relaxed justified lang-fade" data-i18n="heroDesc">
           Soy de Ecuador y me apasiona enseñar mi idioma de una forma cercana, alegre y 100 % práctica. Si ya tienes nivel intermedio, pero sientes que te trabas al conversar o traduces todo en tu mente, mis sesiones 100 % en español están pensadas para que ganes fluidez real desde el primer día. Además, si visitas mi país, ¡también puedo acompañarte en tours por la Sierra!
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-          <div class="rounded-2xl bg-white p-4 border border-[#1d2923]/10 shadow-sm">
-            <p class="text-xs uppercase tracking-wider font-semibold text-[#c85a32]" data-i18n="priceLabel">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="fx-card rounded-2xl bg-white p-5 border border-[#1d2923]/10 shadow-sm">
+            <p class="text-xs uppercase tracking-wider font-semibold text-[#c85a32] lang-fade" data-i18n="priceLabel">
               Valor por clase
             </p>
-            <p class="text-2xl font-bold text-[#1d2923] mt-0.5" data-i18n="priceValue">
+            <p class="text-2xl font-bold text-[#1d2923] mt-0.5 lang-fade" data-i18n="priceValue">
               $8 USD / 1 hora completa
             </p>
           </div>
-          <div class="rounded-2xl bg-white p-4 border border-[#1d2923]/10 shadow-sm">
-            <p class="text-xs uppercase tracking-wider font-semibold text-[#284637]" data-i18n="trialLabel">
+          <div class="fx-card rounded-2xl bg-white p-5 border border-[#1d2923]/10 shadow-sm">
+            <p class="text-xs uppercase tracking-wider font-semibold text-[#284637] lang-fade" data-i18n="trialLabel">
               Para conocernos
             </p>
-            <p class="text-2xl font-bold text-[#1d2923] mt-0.5" data-i18n="trialValue">
+            <p class="text-2xl font-bold text-[#1d2923] mt-0.5 lang-fade" data-i18n="trialValue">
               1ª Clase de Prueba GRATIS
             </p>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        <div class="flex flex-wrap items-center gap-4 pt-2">
           <a
-            href="https://wa.me/593991572997?text=Hola%20Vanessa%2C%20me%20gustar%C3%ADa%20reservar%20mi%20clase%20de%20prueba%20gratis."
+            href="https://wa.me/593990000000?text=Hola%20Vanessa%2C%20me%20gustar%C3%ADa%20reservar%20mi%20clase%20de%20prueba%20gratis."
             target="_blank"
             rel="noopener noreferrer"
-            class="px-6 py-3.5 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white font-semibold text-sm sm:text-base shadow-md hover-lift inline-flex items-center gap-2"
+            class="px-6 py-3.5 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white font-semibold text-sm sm:text-base shadow-md btn-shine inline-flex items-center gap-2 lang-fade"
             data-i18n="ctaPrimary"
           >
             Agendar mi Clase Gratis ✦
           </a>
           <a
-            href="https://wa.me/593991572997?text=Hola%20Vanessa%2C%20estoy%20en%20Ecuador%20o%20viajo%20pronto%20y%20me%20interesa%20informaci%C3%B3n%20sobre%20tus%20tours%20por%20la%20Sierra."
+            href="https://wa.me/593990000000?text=Hola%20Vanessa%2C%20estoy%20en%20Ecuador%20o%20viajo%20pronto%20y%20me%20interesa%20informaci%C3%B3n%20sobre%20tus%20tours%20por%20la%20Sierra."
             target="_blank"
             rel="noopener noreferrer"
-            class="px-6 py-3.5 rounded-full bg-[#284637] hover:bg-[#1e3529] text-white font-semibold text-sm sm:text-base shadow-sm hover-lift inline-flex items-center gap-2"
+            class="px-6 py-3.5 rounded-full bg-[#284637] hover:bg-[#1e3529] text-white font-semibold text-sm sm:text-base shadow-sm btn-shine inline-flex items-center gap-2 lang-fade"
             data-i18n="ctaTourHero"
           >
             Tour en Ecuador (WhatsApp)
@@ -189,77 +383,54 @@
     </div>
   </section>
 
-  <!-- Banner de la Sierra -->
-  <section id="sobre-mi" class="w-full py-8 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto reveal">
-      <div class="relative rounded-3xl overflow-hidden shadow-lg border border-[#1d2923]/10 h-64 sm:h-80 lg:h-96">
-        <img
-          src="images/banner.jpg"
-          alt="Paisaje de la Sierra andina de Ecuador"
-          class="w-full h-full object-cover"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#1d2923]/80 via-[#1d2923]/30 to-transparent flex items-end p-6 sm:p-10">
-          <div class="max-w-2xl text-white space-y-2">
-            <p class="text-xs uppercase tracking-widest text-[#f6f1e7]/80 font-semibold" data-i18n="bannerKicker">
-              Sierra de Ecuador
-            </p>
-            <h2 class="font-display text-2xl sm:text-4xl font-bold" data-i18n="bannerTitle">
-              Aprende el idioma vivo y descubre montañas, mercados y cultura andina
-            </h2>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Clases de Español -->
-  <section id="clases" class="w-full py-14 sm:py-20 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto space-y-10">
-      <div class="max-w-2xl space-y-3 reveal">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#c85a32]" data-i18n="classesTag">
+  <!-- 3. CLASES DE ESPAÑOL A ANCHO COMPLETO -->
+  <section id="clases" class="w-full max-w-none py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
+    <div class="w-full space-y-10">
+      <div class="w-full max-w-4xl space-y-3 reveal">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#c85a32] lang-fade" data-i18n="classesTag">
           Clases 100% en Español
         </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d2923]" data-i18n="classesTitle">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d2923] lang-fade" data-i18n="classesTitle">
           Conversación real para nivel intermedio
         </h2>
-        <p class="text-[#526058] text-base" data-i18n="classesDesc">
+        <p class="text-[#526058] text-base justified lang-fade" data-i18n="classesDesc">
           Sesiones dinámicas, cómodas y enfocadas en que pienses y te expreses en español sin depender de la traducción literal.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-[#fffdf9] rounded-2xl p-6 border border-[#1d2923]/10 shadow-sm hover-lift reveal">
+      <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="fx-card bg-[#fffdf9] rounded-2xl p-6 sm:p-7 border border-[#1d2923]/10 shadow-sm reveal">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#c85a32]/15 text-[#c85a32] mb-4">
             01 • Fluidez
           </span>
-          <h3 class="font-display text-xl font-bold mb-2" data-i18n="card1Title">
+          <h3 class="font-display text-xl font-bold mb-2 lang-fade" data-i18n="card1Title">
             Conversación natural sin traducción mental
           </h3>
-          <p class="text-sm text-[#526058] leading-relaxed" data-i18n="card1Desc">
+          <p class="text-sm text-[#526058] leading-relaxed justified lang-fade" data-i18n="card1Desc">
             Practicamos temas cotidianos, historias, cultura y situaciones reales con guía constante para que hables con soltura.
           </p>
         </div>
 
-        <div class="bg-[#fffdf9] rounded-2xl p-6 border border-[#1d2923]/10 shadow-sm hover-lift reveal">
+        <div class="fx-card bg-[#fffdf9] rounded-2xl p-6 sm:p-7 border border-[#1d2923]/10 shadow-sm reveal">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#284637]/15 text-[#284637] mb-4">
             02 • $8 / Hora
           </span>
-          <h3 class="font-display text-xl font-bold mb-2" data-i18n="card2Title">
+          <h3 class="font-display text-xl font-bold mb-2 lang-fade" data-i18n="card2Title">
             Tarifa accesible y 1ª clase gratis
           </h3>
-          <p class="text-sm text-[#526058] leading-relaxed" data-i18n="card2Desc">
+          <p class="text-sm text-[#526058] leading-relaxed justified lang-fade" data-i18n="card2Desc">
             Cada hora cuesta $8 USD, y tu primera clase de prueba es totalmente gratuita para conocernos y definir tus metas.
           </p>
         </div>
 
-        <div class="bg-[#fffdf9] rounded-2xl p-6 border border-[#1d2923]/10 shadow-sm hover-lift reveal">
+        <div class="fx-card bg-[#fffdf9] rounded-2xl p-6 sm:p-7 border border-[#1d2923]/10 shadow-sm reveal">
           <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#c85a32]/15 text-[#c85a32] mb-4">
             03 • A tu ritmo
           </span>
-          <h3 class="font-display text-xl font-bold mb-2" data-i18n="card3Title">
+          <h3 class="font-display text-xl font-bold mb-2 lang-fade" data-i18n="card3Title">
             Correcciones amables y vocabulario útil
           </h3>
-          <p class="text-sm text-[#526058] leading-relaxed" data-i18n="card3Desc">
+          <p class="text-sm text-[#526058] leading-relaxed justified lang-fade" data-i18n="card3Desc">
             Recibe expresiones naturales de uso diario y retroalimentación clara sin cortar el ritmo de la conversación.
           </p>
         </div>
@@ -267,63 +438,75 @@
     </div>
   </section>
 
-  <!-- Tours por la Sierra de Ecuador (Servicio adicional) -->
-  <section id="tours" class="w-full py-14 sm:py-20 px-4 sm:px-8 bg-[#ebe3d3]/65 border-y border-[#1d2923]/10">
-    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
-      <div class="max-w-2xl space-y-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#284637]" data-i18n="toursTag">
+  <!-- 4. TOURS POR LA SIERRA DE ECUADOR A ANCHO COMPLETO -->
+  <section id="tours" class="w-full max-w-none py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-[#ebe3d3]/65 border-y border-[#1d2923]/10">
+    <div class="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+      <div class="w-full max-w-4xl space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#284637] lang-fade" data-i18n="toursTag">
           Servicio adicional si estás en Ecuador
         </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d2923]" data-i18n="toursTitle">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d2923] lang-fade" data-i18n="toursTitle">
           Tours personalizados por la Sierra de Ecuador
         </h2>
-        <p class="text-[#526058] text-base" data-i18n="toursDesc">
+        <p class="text-[#526058] text-base justified lang-fade" data-i18n="toursDesc">
           Si estás en Ecuador o planeas visitarlo, ofrezco el servicio adicional de acompañarte en recorridos por la Sierra andina. Escríbeme por WhatsApp para coordinar detalles y cotizar según tu viaje.
         </p>
       </div>
       <a
-        href="https://wa.me/593991572997?text=Hola%20Vanessa%2C%20estoy%20en%20Ecuador%20y%20quiero%20pedir%20informaci%C3%B3n%20y%20cotizaci%C3%B3n%20para%20un%20tour%20por%20la%20Sierra."
+        href="https://wa.me/593990000000?text=Hola%20Vanessa%2C%20estoy%20en%20Ecuador%20y%20quiero%20pedir%20informaci%C3%B3n%20y%20cotizaci%C3%B3n%20para%20un%20tour%20por%20la%20Sierra."
         target="_blank"
         rel="noopener noreferrer"
-        class="px-6 py-3.5 rounded-full bg-[#284637] hover:bg-[#1e3529] text-white font-semibold text-sm shadow-sm hover-lift self-start lg:self-auto"
+        class="px-6 py-3.5 rounded-full bg-[#284637] hover:bg-[#1e3529] text-white font-semibold text-sm shadow-sm btn-shine self-start lg:self-auto shrink-0 lang-fade"
         data-i18n="tourCta"
       >
         Contactar por WhatsApp para Tour
       </a>
     </div>
 
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm hover-lift reveal">
-        <div class="h-52 overflow-hidden photo-zoom">
+    <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="fx-card bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm reveal">
+        <div
+          class="img-frame h-60 bg-[#e6dfd2]"
+          onclick="openLightbox('images/foto1.jpg', 'Rutas y miradores andinos')"
+        >
           <img src="images/foto1.jpg" alt="Rutas andinas en la Sierra de Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ampliar foto</span>
         </div>
         <div class="p-6 space-y-2">
-          <h3 class="font-display text-xl font-bold" data-i18n="tour1Title">Rutas y miradores andinos</h3>
-          <p class="text-sm text-[#526058]" data-i18n="tour1Desc">
+          <h3 class="font-display text-xl font-bold lang-fade" data-i18n="tour1Title">Rutas y miradores andinos</h3>
+          <p class="text-sm text-[#526058] justified lang-fade" data-i18n="tour1Desc">
             Recorridos por paisajes, valles y montañas de la Sierra con acompañamiento cercano.
           </p>
         </div>
       </div>
 
-      <div class="bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm hover-lift reveal">
-        <div class="h-52 overflow-hidden photo-zoom">
+      <div class="fx-card bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm reveal">
+        <div
+          class="img-frame h-60 bg-[#e6dfd2]"
+          onclick="openLightbox('images/foto2.jpg', 'Cultura, mercados y sabores')"
+        >
           <img src="images/foto2.jpg" alt="Cultura y gastronomía de la Sierra" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ampliar foto</span>
         </div>
         <div class="p-6 space-y-2">
-          <h3 class="font-display text-xl font-bold" data-i18n="tour2Title">Cultura, mercados y sabores</h3>
-          <p class="text-sm text-[#526058]" data-i18n="tour2Desc">
+          <h3 class="font-display text-xl font-bold lang-fade" data-i18n="tour2Title">Cultura, mercados y sabores</h3>
+          <p class="text-sm text-[#526058] justified lang-fade" data-i18n="tour2Desc">
             Conoce tradiciones locales y practica español en situaciones reales durante tu estadía.
           </p>
         </div>
       </div>
 
-      <div class="bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm hover-lift reveal">
-        <div class="h-52 overflow-hidden photo-zoom">
+      <div class="fx-card bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm reveal">
+        <div
+          class="img-frame h-60 bg-[#e6dfd2]"
+          onclick="openLightbox('images/foto3.jpg', 'Coordinación directa por WhatsApp')"
+        >
           <img src="images/foto3.jpg" alt="Acompañamiento personalizado en Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ampliar foto</span>
         </div>
         <div class="p-6 space-y-2">
-          <h3 class="font-display text-xl font-bold" data-i18n="tour3Title">Coordinación directa por WhatsApp</h3>
-          <p class="text-sm text-[#526058]" data-i18n="tour3Desc">
+          <h3 class="font-display text-xl font-bold lang-fade" data-i18n="tour3Title">Coordinación directa por WhatsApp</h3>
+          <p class="text-sm text-[#526058] justified lang-fade" data-i18n="tour3Desc">
             Contáctame por WhatsApp si estás en Ecuador para armar el recorrido y recibir tu cotización.
           </p>
         </div>
@@ -331,24 +514,24 @@
     </div>
 
     <!-- Bloque destacado de contacto directo para tours si estás en Ecuador -->
-    <div class="max-w-7xl mx-auto mt-8 reveal">
-      <div class="rounded-3xl bg-[#fffdf9] border border-[#1d2923]/15 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
-        <div class="space-y-1.5 max-w-2xl">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#c85a32]" data-i18n="tourBoxTag">
+    <div class="w-full mt-8 reveal">
+      <div class="fx-card w-full rounded-3xl bg-[#fffdf9] border border-[#1d2923]/15 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
+        <div class="space-y-1.5 max-w-4xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#c85a32] lang-fade" data-i18n="tourBoxTag">
             ¿Estás en Ecuador?
           </p>
-          <h3 class="font-display text-xl sm:text-2xl font-bold text-[#1d2923]" data-i18n="tourBoxTitle">
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-[#1d2923] lang-fade" data-i18n="tourBoxTitle">
             Coordina tu tour por la Sierra directamente conmigo por WhatsApp
           </h3>
-          <p class="text-sm text-[#526058]" data-i18n="tourBoxDesc">
+          <p class="text-sm text-[#526058] justified lang-fade" data-i18n="tourBoxDesc">
             Ideal como complemento a tus clases o si visitas la Sierra y buscas un recorrido guiado y cotización personalizada.
           </p>
         </div>
         <a
-          href="https://wa.me/593991572997?text=Hola%20Vanessa%2C%20estoy%20en%20Ecuador%20y%20me%20gustar%C3%ADa%20coordinar%20un%20tour%20por%20la%20Sierra%20y%20pedir%20cotizaci%C3%B3n."
+          href="https://wa.me/593990000000?text=Hola%20Vanessa%2C%20estoy%20en%20Ecuador%20y%20me%20gustar%C3%ADa%20coordinar%20un%20tour%20por%20la%20Sierra%20y%20pedir%20cotizaci%C3%B3n."
           target="_blank"
           rel="noopener noreferrer"
-          class="px-6 py-3.5 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white font-semibold text-sm shadow-sm hover-lift shrink-0"
+          class="px-6 py-3.5 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white font-semibold text-sm shadow-sm btn-shine shrink-0 lang-fade"
           data-i18n="tourBoxBtn"
         >
           Pedir Tour por WhatsApp
@@ -357,55 +540,99 @@
     </div>
   </section>
 
-  <!-- Galería de momentos -->
-  <section id="galeria" class="w-full py-14 sm:py-20 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto space-y-8">
+  <!-- 5. GALERÍA DE MOMENTOS A ANCHO COMPLETO CON EFECTOS -->
+  <section id="galeria" class="w-full max-w-none py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
+    <div class="w-full space-y-8">
       <div class="space-y-2 reveal">
-        <span class="text-xs font-bold uppercase tracking-wider text-[#c85a32]" data-i18n="galleryTag">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#c85a32] lang-fade" data-i18n="galleryTag">
           Galería
         </span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d2923]" data-i18n="galleryTitle">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#1d2923] lang-fade" data-i18n="galleryTitle">
           Momentos de aprendizaje y Sierra ecuatoriana
         </h2>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 reveal">
-        <div class="rounded-2xl overflow-hidden aspect-square bg-[#e6dfd2] photo-zoom shadow-sm">
+      <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 reveal">
+        <div
+          class="img-frame rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/10"
+          onclick="openLightbox('images/foto4.jpg', 'Momento 4 • Sierra ecuatoriana')"
+        >
           <img src="images/foto4.jpg" alt="Momento 4 en Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ver</span>
         </div>
-        <div class="rounded-2xl overflow-hidden aspect-square bg-[#e6dfd2] photo-zoom shadow-sm">
+        <div
+          class="img-frame rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/10"
+          onclick="openLightbox('images/foto5.jpg', 'Momento 5 • Sierra ecuatoriana')"
+        >
           <img src="images/foto5.jpg" alt="Momento 5 en Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ver</span>
         </div>
-        <div class="rounded-2xl overflow-hidden aspect-square bg-[#e6dfd2] photo-zoom shadow-sm">
+        <div
+          class="img-frame rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/10"
+          onclick="openLightbox('images/foto6.jpg', 'Momento 6 • Sierra ecuatoriana')"
+        >
           <img src="images/foto6.jpg" alt="Momento 6 en Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ver</span>
         </div>
-        <div class="rounded-2xl overflow-hidden aspect-square bg-[#e6dfd2] photo-zoom shadow-sm">
+        <div
+          class="img-frame rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/10"
+          onclick="openLightbox('images/foto7.jpg', 'Momento 7 • Sierra ecuatoriana')"
+        >
           <img src="images/foto7.jpg" alt="Momento 7 en Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ver</span>
         </div>
-        <div class="rounded-2xl overflow-hidden aspect-square bg-[#e6dfd2] photo-zoom shadow-sm">
+        <div
+          class="img-frame rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/10"
+          onclick="openLightbox('images/foto8.jpg', 'Momento 8 • Sierra ecuatoriana')"
+        >
           <img src="images/foto8.jpg" alt="Momento 8 en Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ver</span>
         </div>
-        <div class="rounded-2xl overflow-hidden aspect-square bg-[#e6dfd2] photo-zoom shadow-sm">
+        <div
+          class="img-frame rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/10"
+          onclick="openLightbox('images/foto9.jpg', 'Momento 9 • Sierra ecuatoriana')"
+        >
           <img src="images/foto9.jpg" alt="Momento 9 en Ecuador" class="w-full h-full object-cover" />
+          <span class="img-caption-pill">🔍 Ver</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Pie de página -->
-  <footer class="w-full py-10 px-4 sm:px-8 bg-[#1d2923] text-[#f6f1e7]">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <p data-i18n="footerLeft">
+  <!-- Modal Lightbox para inspeccionar imágenes -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    onclick="closeLightbox(event)"
+  >
+    <div class="relative max-w-4xl w-full bg-[#1d2923] rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+      <button
+        type="button"
+        onclick="closeLightbox(event, true)"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#1d2923] font-bold flex items-center justify-center shadow-md cursor-pointer"
+        aria-label="Cerrar imagen"
+      >
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[78vh] object-contain bg-[#141d19]" />
+      <div id="lightboxCaption" class="px-6 py-4 text-sm text-[#f6f1e7] font-medium border-t border-white/10"></div>
+    </div>
+  </div>
+
+  <!-- Pie de página a todo lo ancho -->
+  <footer class="w-full max-w-none py-10 px-4 sm:px-6 lg:px-10 bg-[#1d2923] text-[#f6f1e7]">
+    <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="justified lang-fade" data-i18n="footerLeft">
         Vanessa • Clases de Español Intermedio ($8/hr • 1ª clase gratis) y Tours por la Sierra de Ecuador.
       </p>
       <a
-        href="https://wa.me/593991572997"
+        href="https://wa.me/593990000000"
         target="_blank"
         rel="noopener noreferrer"
-        class="px-4 py-2 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white font-semibold transition"
+        class="px-4 py-2 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white font-semibold btn-shine shrink-0 lang-fade"
         data-i18n="footerWa"
       >
-        WhatsApp: +593 991 572 997
+        WhatsApp: +593 990 000 000
       </a>
     </div>
   </footer>
@@ -429,7 +656,7 @@
         trialValue: "1st Trial Class FREE",
         ctaPrimary: "Book My Free Class ✦",
         ctaTourHero: "Ecuador Tour (WhatsApp)",
-        bannerKicker: "Ecuadorian Sierra",
+        bannerKicker: "✦ Ecuadorian Sierra • Conversational Spanish & Local Experiences",
         bannerTitle: "Learn living Spanish and explore mountains, markets, and Andean culture",
         classesTag: "100% Spanish Classes",
         classesTitle: "Real conversation for intermediate learners",
@@ -457,7 +684,7 @@
         galleryTag: "Gallery",
         galleryTitle: "Moments of learning and the Ecuadorian Sierra",
         footerLeft: "Vanessa • Intermediate Spanish Classes ($8/hr • 1st class free) & Ecuador Sierra Tours.",
-        footerWa: "WhatsApp: +593 991 572 997"
+        footerWa: "WhatsApp: +593 990 000 000"
       }
     };
 
@@ -469,21 +696,26 @@
     let currentLang = "es";
 
     function toggleLanguage() {
-      currentLang = currentLang === "es" ? "en" : "es";
-      document.documentElement.lang = currentLang;
-      const btn = document.getElementById("langToggle");
-      btn.textContent = currentLang === "es" ? "EN" : "ES";
+      document.body.classList.add("lang-switching");
+      setTimeout(() => {
+        currentLang = currentLang === "es" ? "en" : "es";
+        document.documentElement.lang = currentLang;
+        const btn = document.getElementById("langToggle");
+        btn.textContent = currentLang === "es" ? "EN" : "ES";
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (currentLang === "en" && translations.en[key]) {
-          el.textContent = translations.en[key];
-        } else if (defaultSpanish[key]) {
-          el.textContent = defaultSpanish[key];
-        }
-      });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (currentLang === "en" && translations.en[key]) {
+            el.textContent = translations.en[key];
+          } else if (defaultSpanish[key]) {
+            el.textContent = defaultSpanish[key];
+          }
+        });
+        document.body.classList.remove("lang-switching");
+      }, 140);
     }
 
+    // Revelado de elementos al hacer scroll
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -492,10 +724,55 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Efecto spotlight siguiendo el cursor en tarjetas
+    document.querySelectorAll(".fx-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+      });
+    });
+
+    // Barra de progreso de lectura
+    const progressBar = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    // Lightbox para ver fotos en grande al hacer clic
+    function openLightbox(src, caption) {
+      const modal = document.getElementById("lightboxModal");
+      const img = document.getElementById("lightboxImg");
+      const cap = document.getElementById("lightboxCaption");
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLightbox(event, forceClose = false) {
+      const modal = document.getElementById("lightboxModal");
+      if (forceClose || event.target === modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLightbox(e, true);
+      }
+    });
   </script>
 </body>
 </html>
