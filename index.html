@@ -60,107 +60,87 @@
       transition: width 0.12s ease-out;
     }
 
-    /* Banner con luces ambientales flotantes sin agrandar la imagen */
-    .banner-stage {
+    /* Banner encuadrado para que se lea todo sin recortes */
+    .banner-frame {
       position: relative;
       overflow: hidden;
       cursor: zoom-in;
+      background: linear-gradient(135deg, #2d2633 0%, #4b2f38 50%, #2c2431 100%);
       transition: box-shadow 0.35s ease, border-color 0.35s ease;
     }
 
-    .banner-stage:hover {
-      border-color: rgba(245, 185, 113, 0.8);
-      box-shadow: 0 24px 48px -12px rgba(200, 90, 50, 0.32);
+    .banner-frame:hover {
+      border-color: rgba(255, 214, 138, 0.75);
+      box-shadow: 0 22px 44px -12px rgba(200, 90, 50, 0.28);
     }
 
-    .banner-stage img {
-      transform: scale(1);
-      filter: brightness(1) contrast(1.02);
-      transition: filter 0.35s ease;
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 430px;
+      object-fit: contain;
+      margin: 0 auto;
     }
 
-    .banner-stage:hover img {
-      filter: brightness(1.04) contrast(1.04);
-    }
-
-    @keyframes orbDriftA {
+    /* Guirnalda de luces navideñas tenues sobre el banner */
+    @keyframes xmasTwinkleSoft {
       0%, 100% {
-        transform: translate(0%, 0%) scale(1);
-        opacity: 0.45;
+        opacity: 0.22;
+        transform: scale(0.82);
       }
       50% {
-        transform: translate(18%, 12%) scale(1.25);
-        opacity: 0.82;
-      }
-    }
-
-    @keyframes orbDriftB {
-      0%, 100% {
-        transform: translate(0%, 0%) scale(1.1);
-        opacity: 0.4;
-      }
-      50% {
-        transform: translate(-16%, -14%) scale(0.9);
         opacity: 0.78;
+        transform: scale(1.15);
       }
     }
 
-    @keyframes sparkleTwinkle {
-      0%, 100% {
-        opacity: 0.25;
-        transform: scale(0.8);
-      }
-      50% {
-        opacity: 0.95;
-        transform: scale(1.35);
-      }
-    }
-
-    .light-orb-warm {
+    .xmas-wire {
       position: absolute;
-      width: 340px;
-      height: 340px;
-      top: -80px;
-      left: 8%;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255, 214, 130, 0.42) 0%, rgba(228, 125, 66, 0.16) 45%, transparent 72%);
-      filter: blur(22px);
-      animation: orbDriftA 9s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 2;
-      mix-blend-mode: screen;
-    }
-
-    .light-orb-gold {
-      position: absolute;
-      width: 380px;
-      height: 380px;
-      bottom: -110px;
-      right: 6%;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255, 236, 179, 0.38) 0%, rgba(200, 90, 50, 0.18) 50%, transparent 75%);
-      filter: blur(26px);
-      animation: orbDriftB 11s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 2;
-      mix-blend-mode: screen;
-    }
-
-    .light-sparkle {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 9999px;
-      background: #fff4cc;
-      box-shadow: 0 0 14px 4px rgba(255, 224, 145, 0.85);
-      animation: sparkleTwinkle 3.6s ease-in-out infinite;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 18px;
       pointer-events: none;
       z-index: 3;
     }
 
-    .light-sparkle.s1 { top: 18%; left: 22%; animation-delay: 0s; }
-    .light-sparkle.s2 { top: 28%; right: 24%; animation-delay: 1.2s; }
-    .light-sparkle.s3 { bottom: 22%; left: 48%; animation-delay: 2.3s; }
+    .xmas-wire.bottom-wire {
+      top: auto;
+      bottom: 4px;
+      align-items: flex-end;
+    }
+
+    .xmas-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      animation: xmasTwinkleSoft var(--dur, 3.6s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .xmas-bulb.gold {
+      background: #ffe599;
+      box-shadow: 0 0 10px 2px rgba(255, 229, 153, 0.65);
+    }
+
+    .xmas-bulb.warm {
+      background: #ffbe76;
+      box-shadow: 0 0 10px 2px rgba(255, 190, 118, 0.65);
+    }
+
+    .xmas-bulb.cream {
+      background: #fff9e6;
+      box-shadow: 0 0 10px 2px rgba(255, 249, 230, 0.6);
+    }
+
+    .xmas-bulb.soft-red {
+      background: #ff8a75;
+      box-shadow: 0 0 10px 2px rgba(255, 138, 117, 0.55);
+    }
 
     /* Efectos visibles en todas las imágenes (principal, tours y galería) */
     .photo-fx {
@@ -226,7 +206,7 @@
     }
 
     .photo-fx:hover .photo-tag,
-    .banner-stage:hover .photo-tag {
+    .banner-frame:hover .photo-tag {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
@@ -315,46 +295,70 @@
         <a href="#galeria" class="hover:text-[#c85a32] transition" data-i18n="navGallery">Galería</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <!-- Botones funcionales de idioma (Español / Inglés) -->
+      <div class="flex items-center gap-2" role="group" aria-label="Selector de idioma">
         <button
-          id="langToggle"
+          id="btnEs"
           type="button"
-          onclick="toggleLanguage()"
-          class="px-3.5 py-2 rounded-full border border-[#1d2923]/20 bg-white hover:bg-[#fffdf9] text-sm font-bold text-[#1d2923] transition cursor-pointer"
-          aria-label="Cambiar idioma"
+          onclick="setLanguage('es')"
+          class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-[#284637] text-white shadow-sm"
+        >
+          ES
+        </button>
+        <button
+          id="btnEn"
+          type="button"
+          onclick="setLanguage('en')"
+          class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer bg-white text-[#1d2923] border border-[#1d2923]/20 hover:bg-[#fffdf9]"
         >
           EN
         </button>
-        <a
-          href="https://wa.me/593990000000?text=Hola%20Vanessa%2C%20quiero%20agendar%20mi%20primera%20clase%20de%20prueba%20gratis%20de%20espa%C3%B1ol."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-5 py-2.5 rounded-full bg-[#c85a32] hover:bg-[#ad4925] text-white text-sm font-semibold shadow-sm btn-fx"
-          data-i18n="ctaTop"
-        >
-          Clase Gratis
-        </a>
       </div>
     </div>
   </header>
 
-  <!-- 1. BANNER SUPERIOR CON LUCES AMBIENTALES SUAVES (SIN ZOOM) -->
+  <!-- 1. BANNER SUPERIOR COMPLETO CON LUCES NAVIDEÑAS TENUES -->
   <section id="inicio" class="w-full pt-5 sm:pt-7 pb-4 px-4 sm:px-7 lg:px-10">
     <div
-      class="banner-stage w-full rounded-3xl shadow-xl border border-[#1d2923]/15 bg-[#1d2923]"
-      onclick="openLightboxByIndex(0)"
+      class="banner-frame w-full rounded-3xl shadow-xl border border-[#1d2923]/15"
+      data-photo-index="0"
     >
       <img
         src="images/banner.jpg"
         alt="Banner de clases de español y tours por la Sierra de Ecuador"
-        class="w-full h-56 sm:h-72 lg:h-88 object-cover"
       />
-      <div class="light-orb-warm"></div>
-      <div class="light-orb-gold"></div>
-      <span class="light-sparkle s1"></span>
-      <span class="light-sparkle s2"></span>
-      <span class="light-sparkle s3"></span>
-      <span class="photo-tag">🔍 Ver banner y galería</span>
+
+      <!-- Guirnalda superior de luces navideñas tenues -->
+      <div class="xmas-wire" aria-hidden="true">
+        <span class="xmas-bulb gold" style="--dur:3.4s; --delay:0.1s;"></span>
+        <span class="xmas-bulb warm" style="--dur:4.1s; --delay:0.5s;"></span>
+        <span class="xmas-bulb cream" style="--dur:3.2s; --delay:0.9s;"></span>
+        <span class="xmas-bulb soft-red" style="--dur:4.5s; --delay:0.3s;"></span>
+        <span class="xmas-bulb gold" style="--dur:3.8s; --delay:1.1s;"></span>
+        <span class="xmas-bulb warm" style="--dur:3.5s; --delay:0.7s;"></span>
+        <span class="xmas-bulb cream" style="--dur:4.2s; --delay:1.4s;"></span>
+        <span class="xmas-bulb soft-red" style="--dur:3.9s; --delay:0.2s;"></span>
+        <span class="xmas-bulb gold" style="--dur:3.3s; --delay:0.8s;"></span>
+        <span class="xmas-bulb warm" style="--dur:4.4s; --delay:1.2s;"></span>
+        <span class="xmas-bulb cream" style="--dur:3.7s; --delay:0.4s;"></span>
+        <span class="xmas-bulb soft-red" style="--dur:4.0s; --delay:1.0s;"></span>
+      </div>
+
+      <!-- Guirnalda inferior de luces navideñas tenues -->
+      <div class="xmas-wire bottom-wire" aria-hidden="true">
+        <span class="xmas-bulb cream" style="--dur:3.9s; --delay:0.4s;"></span>
+        <span class="xmas-bulb gold" style="--dur:3.5s; --delay:1.0s;"></span>
+        <span class="xmas-bulb soft-red" style="--dur:4.3s; --delay:0.2s;"></span>
+        <span class="xmas-bulb warm" style="--dur:3.6s; --delay:0.8s;"></span>
+        <span class="xmas-bulb cream" style="--dur:4.1s; --delay:1.3s;"></span>
+        <span class="xmas-bulb gold" style="--dur:3.3s; --delay:0.6s;"></span>
+        <span class="xmas-bulb warm" style="--dur:4.4s; --delay:1.1s;"></span>
+        <span class="xmas-bulb soft-red" style="--dur:3.8s; --delay:0.3s;"></span>
+        <span class="xmas-bulb cream" style="--dur:3.4s; --delay:0.9s;"></span>
+        <span class="xmas-bulb gold" style="--dur:4.2s; --delay:0.7s;"></span>
+      </div>
+
+      <span class="photo-tag" data-i18n="tagBanner">🔍 Ver banner y galería</span>
     </div>
   </section>
 
@@ -365,14 +369,14 @@
       <div class="lg:col-span-4">
         <div
           class="photo-fx relative w-full rounded-3xl overflow-hidden shadow-xl border border-[#1d2923]/10 bg-[#e6dfd2] aspect-[4/5]"
-          onclick="openLightboxByIndex(1)"
+          data-photo-index="1"
         >
           <img
             src="images/vanessa.jpg"
             alt="Vanessa, profesora de español de Ecuador"
             class="w-full h-full object-cover object-top"
           />
-          <span class="photo-tag">🔍 Ampliar foto</span>
+          <span class="photo-tag" data-i18n="tagZoom">🔍 Ampliar foto</span>
           <div class="relative z-10 -mt-20 mx-3.5 mb-3.5 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-[#1d2923]/10 flex items-center gap-3 pointer-events-none">
             <div class="w-11 h-11 rounded-full bg-[#284637] text-white flex items-center justify-center font-bold text-sm shrink-0">
               EC
@@ -461,7 +465,7 @@
 
       <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="card-fx bg-[#fffdf9] rounded-2xl p-7 border border-[#1d2923]/10 shadow-sm">
-          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#c85a32]/15 text-[#c85a32] mb-4">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#c85a32]/15 text-[#c85a32] mb-4" data-i18n="badge1">
             01 • Fluidez
           </span>
           <h3 class="font-display text-2xl font-bold mb-2.5" data-i18n="card1Title">
@@ -473,7 +477,7 @@
         </div>
 
         <div class="card-fx bg-[#fffdf9] rounded-2xl p-7 border border-[#1d2923]/10 shadow-sm">
-          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#284637]/15 text-[#284637] mb-4">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#284637]/15 text-[#284637] mb-4" data-i18n="badge2">
             02 • $8 / Hora
           </span>
           <h3 class="font-display text-2xl font-bold mb-2.5" data-i18n="card2Title">
@@ -485,7 +489,7 @@
         </div>
 
         <div class="card-fx bg-[#fffdf9] rounded-2xl p-7 border border-[#1d2923]/10 shadow-sm">
-          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#c85a32]/15 text-[#c85a32] mb-4">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#c85a32]/15 text-[#c85a32] mb-4" data-i18n="badge3">
             03 • A tu ritmo
           </span>
           <h3 class="font-display text-2xl font-bold mb-2.5" data-i18n="card3Title">
@@ -528,10 +532,10 @@
       <div class="card-fx bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm">
         <div
           class="photo-fx h-64 bg-[#e6dfd2]"
-          onclick="openLightboxByIndex(2)"
+          data-photo-index="2"
         >
           <img src="images/foto1.jpg" alt="Rutas andinas en la Sierra de Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver foto</span>
+          <span class="photo-tag" data-i18n="tagZoom">🔍 Ver foto</span>
         </div>
         <div class="p-6 space-y-2">
           <h3 class="font-display text-2xl font-bold" data-i18n="tour1Title">Rutas y miradores andinos</h3>
@@ -544,10 +548,10 @@
       <div class="card-fx bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm">
         <div
           class="photo-fx h-64 bg-[#e6dfd2]"
-          onclick="openLightboxByIndex(3)"
+          data-photo-index="3"
         >
           <img src="images/foto2.jpg" alt="Cultura y gastronomía de la Sierra" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver foto</span>
+          <span class="photo-tag" data-i18n="tagZoom">🔍 Ver foto</span>
         </div>
         <div class="p-6 space-y-2">
           <h3 class="font-display text-2xl font-bold" data-i18n="tour2Title">Cultura, mercados y sabores</h3>
@@ -560,10 +564,10 @@
       <div class="card-fx bg-[#fffdf9] rounded-2xl overflow-hidden border border-[#1d2923]/10 shadow-sm">
         <div
           class="photo-fx h-64 bg-[#e6dfd2]"
-          onclick="openLightboxByIndex(4)"
+          data-photo-index="4"
         >
           <img src="images/foto3.jpg" alt="Acompañamiento personalizado en Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver foto</span>
+          <span class="photo-tag" data-i18n="tagZoom">🔍 Ver foto</span>
         </div>
         <div class="p-6 space-y-2">
           <h3 class="font-display text-2xl font-bold" data-i18n="tour3Title">Coordinación directa por WhatsApp</h3>
@@ -613,48 +617,48 @@
         </h2>
       </div>
 
-      <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+      <div id="galleryGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
         <div
           class="photo-fx rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/15"
-          onclick="openLightboxByIndex(5)"
+          data-photo-index="5"
         >
           <img src="images/foto4.jpg" alt="Momento 4 en Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver</span>
+          <span class="photo-tag" data-i18n="tagSee">🔍 Ver</span>
         </div>
         <div
           class="photo-fx rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/15"
-          onclick="openLightboxByIndex(6)"
+          data-photo-index="6"
         >
           <img src="images/foto5.jpg" alt="Momento 5 en Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver</span>
+          <span class="photo-tag" data-i18n="tagSee">🔍 Ver</span>
         </div>
         <div
           class="photo-fx rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/15"
-          onclick="openLightboxByIndex(7)"
+          data-photo-index="7"
         >
           <img src="images/foto6.jpg" alt="Momento 6 en Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver</span>
+          <span class="photo-tag" data-i18n="tagSee">🔍 Ver</span>
         </div>
         <div
           class="photo-fx rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/15"
-          onclick="openLightboxByIndex(8)"
+          data-photo-index="8"
         >
           <img src="images/foto7.jpg" alt="Momento 7 en Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver</span>
+          <span class="photo-tag" data-i18n="tagSee">🔍 Ver</span>
         </div>
         <div
           class="photo-fx rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/15"
-          onclick="openLightboxByIndex(9)"
+          data-photo-index="9"
         >
           <img src="images/foto8.jpg" alt="Momento 8 en Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver</span>
+          <span class="photo-tag" data-i18n="tagSee">🔍 Ver</span>
         </div>
         <div
           class="photo-fx rounded-2xl aspect-square bg-[#e6dfd2] shadow-sm border border-[#1d2923]/15"
-          onclick="openLightboxByIndex(10)"
+          data-photo-index="10"
         >
           <img src="images/foto9.jpg" alt="Momento 9 en Ecuador" class="w-full h-full object-cover" />
-          <span class="photo-tag">🔍 Ver</span>
+          <span class="photo-tag" data-i18n="tagSee">🔍 Ver</span>
         </div>
       </div>
     </div>
@@ -666,7 +670,10 @@
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-6"
     onclick="closeLightbox(event)"
   >
-    <div class="relative max-w-5xl w-full bg-[#1d2923] rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+    <div
+      class="relative max-w-5xl w-full bg-[#1d2923] rounded-3xl overflow-hidden shadow-2xl border border-white/15"
+      onclick="event.stopPropagation()"
+    >
       <!-- Botón cerrar -->
       <button
         type="button"
@@ -725,116 +732,36 @@
   </footer>
 
   <script>
-    const translations = {
-      en: {
-        brand: "Vanessa • Spanish & Andes",
-        navAbout: "About Me",
-        navClasses: "100% Spanish Classes",
-        navTours: "Ecuador Tours",
-        navGallery: "Gallery",
-        ctaTop: "Free Trial",
-        heroBadgeCard: "Spanish tutor & host in the Andean Highlands",
-        heroPill: "✦ From Ecuador to the world • 100% Spanish Classes (Intermediate)",
-        heroTitle: "Hi, I'm Vanessa. I help you speak Spanish naturally, warmly, and fear-free.",
-        heroDesc: "I'm from Ecuador and love teaching my language in a warm, upbeat, and 100% practical way. If you already have an intermediate level but freeze up when speaking or translate everything in your head, my 100% Spanish sessions are built to help you gain real fluency from day one. Plus, if you visit my country, I can also guide you on Sierra tours!",
-        priceLabel: "Rate per class",
-        priceValue: "$8 USD / 1 full hour",
-        trialLabel: "To get started",
-        trialValue: "1st Trial Class FREE",
-        ctaPrimary: "Book My Free Class ✦",
-        ctaTourHero: "Ecuador Tour (WhatsApp)",
-        classesTag: "100% Spanish Classes",
-        classesTitle: "Real conversation for intermediate learners",
-        classesDesc: "Dynamic, comfortable sessions focused on thinking and expressing yourself in Spanish without relying on mental translation.",
-        card1Title: "Natural conversation without translating",
-        card1Desc: "Practice everyday topics, stories, culture, and real-life situations with steady guidance to speak smoothly.",
-        card2Title: "$8/hr rate & 1st class free",
-        card2Desc: "Each hour is $8 USD, and your first trial class is completely free so we can meet and set your goals.",
-        card3Title: "Gentle feedback & useful phrases",
-        card3Desc: "Pick up natural everyday expressions and clear corrections without breaking your conversational flow.",
-        toursTag: "Additional service if you're in Ecuador",
-        toursTitle: "Custom tours across Ecuador's Sierra",
-        toursDesc: "If you're in Ecuador or planning to visit, I offer an additional tour service across the Andean Sierra. Message me on WhatsApp to coordinate details and get a quote for your trip.",
-        tourCta: "Message on WhatsApp for Tour",
-        tour1Title: "Andean routes & viewpoints",
-        tour1Desc: "Trips through landscapes, valleys, and Sierra mountains with personal guidance.",
-        tour2Title: "Culture, markets & local flavors",
-        tour2Desc: "Discover local traditions and practice Spanish in real situations during your stay.",
-        tour3Title: "Direct WhatsApp coordination",
-        tour3Desc: "Contact me on WhatsApp if you're in Ecuador to plan your route and request a quote.",
-        tourBoxTag: "Are you in Ecuador?",
-        tourBoxTitle: "Coordinate your Sierra tour directly with me on WhatsApp",
-        tourBoxDesc: "Great alongside your lessons or if you're visiting the Sierra and want a guided trip and custom quote.",
-        tourBoxBtn: "Request Tour on WhatsApp",
-        galleryTag: "Gallery",
-        galleryTitle: "Moments of learning and the Ecuadorian Sierra",
-        footerLeft: "Vanessa • Intermediate Spanish Classes ($8/hr • 1st class free) & Ecuador Sierra Tours.",
-        footerWa: "WhatsApp: +593 990 000 000"
-      }
-    };
-
-    const defaultSpanish = {};
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      defaultSpanish[el.getAttribute("data-i18n")] = el.textContent.trim();
-    });
-
-    let currentLang = "es";
-
-    function toggleLanguage() {
-      currentLang = currentLang === "es" ? "en" : "es";
-      document.documentElement.lang = currentLang;
-      const btn = document.getElementById("langToggle");
-      btn.textContent = currentLang === "es" ? "EN" : "ES";
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (currentLang === "en" && translations.en[key]) {
-          el.textContent = translations.en[key];
-        } else if (defaultSpanish[key]) {
-          el.textContent = defaultSpanish[key];
-        }
-      });
-    }
-
-    // Efecto spotlight siguiendo el cursor en tarjetas
-    document.querySelectorAll(".card-fx").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-      });
-    });
-
-    // Barra de progreso de lectura
-    const progressBar = document.getElementById("scrollProgress");
-    window.addEventListener("scroll", () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    });
-
-    // Galería completa para navegar con flechas en el lightbox
-    const lightboxPhotos = [
-      { src: "images/banner.jpg", caption: "Sierra de Ecuador — Español conversacional y experiencias locales" },
-      { src: "images/vanessa.jpg", caption: "Vanessa • Profesora de español de Ecuador" },
-      { src: "images/foto1.jpg", caption: "Rutas y miradores andinos • Sierra de Ecuador" },
-      { src: "images/foto2.jpg", caption: "Cultura, mercados y sabores • Sierra de Ecuador" },
-      { src: "images/foto3.jpg", caption: "Coordinación directa por WhatsApp • Tours en Ecuador" },
-      { src: "images/foto4.jpg", caption: "Momentos en la Sierra ecuatoriana (1/6)" },
-      { src: "images/foto5.jpg", caption: "Momentos en la Sierra ecuatoriana (2/6)" },
-      { src: "images/foto6.jpg", caption: "Sesiones de español y aprendizaje (3/6)" },
-      { src: "images/foto7.jpg", caption: "Sesiones de español y aprendizaje (4/6)" },
-      { src: "images/foto8.jpg", caption: "Conversación práctica y dinámica (5/6)" },
-      { src: "images/foto9.jpg", caption: "Recorridos y cultura andina (6/6)" }
-    ];
-
-    let activePhotoIndex = 0;
-
-    function renderLightboxPhoto() {
-      const item = lightboxPhotos[activePhotoIndex];
-      if (!item) return;
-      const img = document.getElementById("lightboxImg");
-      const cap = document.getElementById("lightboxCaption");
-      const counter = document.get
+    const dictionary = {
+      es: {
+        pageTitle: "Vanessa • Español Intermedio y Tours por los Andes",
+        brand: "Vanessa • Español & Andes",
+        navAbout: "Sobre mí",
+        navClasses: "Clases 100% Español",
+        navTours: "Tours en Ecuador",
+        navGallery: "Galería",
+        tagBanner: "🔍 Ver banner y galería",
+        tagZoom: "🔍 Ampliar foto",
+        tagSee: "🔍 Ver",
+        heroBadgeCard: "Profesora de español y anfitriona en la Sierra andina",
+        heroPill: "✦ De Ecuador para el mundo • Clases 100% en Español (Nivel Intermedio)",
+        heroTitle: "Hola, soy Vanessa. Te ayudo a hablar español con naturalidad, calidez y cero miedo.",
+        heroDesc: "Soy de Ecuador y me apasiona enseñar mi idioma de una forma cercana, alegre y 100 % práctica. Si ya tienes nivel intermedio, pero sientes que te trabas al conversar o traduces todo en tu mente, mis sesiones 100 % en español están pensadas para que ganes fluidez real desde el primer día. Además, si visitas mi país, ¡también puedo acompañarte en tours por la Sierra!",
+        priceLabel: "Valor por clase",
+        priceValue: "$8 USD / 1 hora completa",
+        trialLabel: "Para conocernos",
+        trialValue: "1ª Clase de Prueba GRATIS",
+        ctaPrimary: "Agendar mi Clase Gratis ✦",
+        ctaTourHero: "Tour en Ecuador (WhatsApp)",
+        classesTag: "Clases 100% en Español",
+        classesTitle: "Conversación real para nivel intermedio",
+        classesDesc: "Sesiones dinámicas, cómodas y enfocadas en que pienses y te expreses en español sin depender de la traducción literal.",
+        badge1: "01 • Fluidez",
+        card1Title: "Conversación natural sin traducción mental",
+        card1Desc: "Practicamos temas cotidianos, historias, cultura y situaciones reales con guía constante para que hables con soltura.",
+        badge2: "02 • $8 / Hora",
+        card2Title: "Tarifa accesible y 1ª clase gratis",
+        card2Desc: "Cada hora cuesta $8 USD, y tu primera clase de prueba es totalmente gratuita para conocernos y definir tus metas.",
+        badge3: "03 • A tu ritmo",
+        card3Title: "Correcciones amables y vocabulario útil",
+        card3Desc: "Recibe expresiones naturales de uso diario y retroalimentación clara sin cortar el ritmo de la conversación.",
